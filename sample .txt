@@ -1,0 +1,72 @@
+03.03 12:01 PM
+#include <stdio.h>
+
+int main()
+{
+    int i, n;
+    int single = 0, double_digit = 0;
+    int mult3 = 0, mult5 = 0;
+    int positive = 0, negative = 0;
+
+    for(i = 0; i < 5; i++)
+    {
+        scanf("%d", &n);
+
+        // Single-digit (excluding zero)
+        if(n > -10 && n < 10)
+        {
+            if(n != 0)
+            {
+                single++;
+            }
+        }
+
+        // Double-digit
+        else
+        {
+            if((n >= 10 && n <= 99) || (n <= -10 && n >= -99))
+            {
+                double_digit++;
+            }
+        }
+
+        // Multiple of 3 (excluding zero)
+        if(n % 3 == 0)
+        {
+            if(n != 0)
+            {
+                mult3++;
+            }
+        }
+
+        // Multiple of 5 (excluding zero)
+        if(n % 5 == 0)
+        {
+            if(n != 0)
+            {
+                mult5++;
+            }
+        }
+
+        // Positive
+        if(n > 0)
+        {
+            positive++;
+        }
+
+        // Negative
+        if(n < 0)
+        {
+            negative++;
+        }
+    }
+
+    printf("%d\n", single);
+    printf("%d\n", double_digit);
+    printf("%d\n", mult3);
+    printf("%d\n", mult5);
+    printf("%d\n", positive);
+    printf("%d\n", negative);
+
+    return 0;
+}
